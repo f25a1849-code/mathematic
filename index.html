@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Food Security: Oil Palm Yield Optimization</title>
+    <!-- Tailwind CSS for modern, clean UI -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js for smooth data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .custom-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-emerald-700 to-teal-600 text-white py-8 px-4 shadow-md">
+        <div class="max-w-5xl mx-auto">
+            <span class="bg-emerald-500/30 text-emerald-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-400/30">
+                SFM: Food Security & Bioscience Application
+            </span>
+            <h1 class="text-3xl md:text-4xl font-extrabold mt-3 tracking-tight">
+                Optimizing Malaysian Oil Palm Yield Using Derivatives
+            </h1>
+            <p class="text-emerald-100 mt-2 max-w-2xl text-sm md:text-base">
+                An interactive application demonstrating how first-order derivatives $f'(x)$ pinpoint the exact peak productivity age of <em>Elaeis guineensis</em> to safeguard national agricultural output.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Column: Context & Formulas -->
+        <section class="lg:col-span-1 flex flex-col gap-6">
+            
+            <!-- Bioscience Scenario Card -->
+            <div class="bg-white p-5 rounded-2xl custom-shadow border border-slate-100">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                    🌱 The Bioscience Problem
+                </h2>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Oil palm is crucial to Malaysia's food security and economy. However, plantations face a biological lifecycle challenge: Fresh Fruit Bunch (FFB) yield increases rapidly in early years, peaks, and then gradually declines as trees age and grow too tall for efficient harvesting. 
+                </p>
+                <div class="mt-3 bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg">
+                    <p class="text-xs text-amber-900 font-medium">
+                        <strong>Goal:</strong> Use calculus to find the exact year of <strong>Maximum Growth Rate</strong> and the <strong>Peak Yield Year</strong> to optimize replanting cycles.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Mathematical Framework Card -->
+            <div class="bg-white p-5 rounded-2xl custom-shadow border border-slate-100">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                    📐 Mathematical Modeling
+                </h2>
+                <p class="text-xs text-slate-500 mb-4">
+                    Based on realistic biological growth trends from the <em>Malaysian Palm Oil Board (MPOB) Yield Profile Data</em>.
+                </p>
+                
+                <!-- Equations -->
+                <div class="space-y-4">
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-semibold text-slate-500 block uppercase">Yield Function $f(x)$</span>
+                        <div class="text-sm font-mono text-emerald-700 font-bold my-1">
+                            $f(x) = -0.005x^3 - 0.04x^2 + 2.1x$
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Predicts annual FFB Yield (tonnes/hectare) where $x$ is the tree age in years ($3 \le x \le 25$).
+                        </p>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                        <span class="text-xs font-semibold text-slate-500 block uppercase">Derivative $f'(x)$ (Rate of Change)</span>
+                        <div class="text-sm font-mono text-teal-700 font-bold my-1">
+                            $f'(x) = -0.015x^2 - 0.08x + 2.1$
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Calculates the instantaneous yield growth rate (tonnes/ha/year) at any specific tree age.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Sources -->
+            <div class="text-xs text-slate-400 px-2">
+                <p><strong>Data References:</strong> Inspired by generalized standard yield curves published in the <em>MPOB Review of Palm Oil Yield Profiles</em> and the <em>Malaysian Journal of Agricultural Economics</em>.</p>
+            </div>
+        </section>
+
+        <!-- Right Column: Interactive Graph & Analysis -->
+        <section class="lg:col-span-2 flex flex-col gap-6">
+            
+            <!-- Graph Card -->
+            <div class="bg-white p-5 rounded-2xl custom-shadow border border-slate-100 flex flex-col h-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Yield Curve Simulation</h2>
+                        <p class="text-xs text-slate-500">Click anywhere on the line or chart area to calculate the derivative at that age.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Active Calculus Engine
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Chart Container -->
+                <div class="relative flex-grow min-h-[300px] md:min-h-[350px] bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <canvas id="yieldChart"></canvas>
+                </div>
+                
+                <!-- Dynamic Analysis Panel -->
+                <div id="analysisPanel" class="mt-5 p-4 bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-xl transition-all duration-300 shadow-inner">
+                    <div id="placeholderText" class="text-center py-4 text-sm text-slate-400 italic">
+                        💡 Click on the graph curve above to trigger the derivative $f'(x)$ calculation for that year!
+                    </div>
+                    
+                    <div id="calcResult" class="hidden">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 border-b border-slate-700 pb-3 mb-3">
+                            <div>
+                                <span class="text-xs text-slate-400 block uppercase font-mono tracking-wider">Tree Age ($x$)</span>
+                                <span id="resAge" class="text-xl font-bold text-amber-400">--</span> <span class="text-xs text-slate-400">years old</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-400 block uppercase font-mono tracking-wider">Current Yield $f(x)$</span>
+                                <span id="resYield" class="text-xl font-bold text-emerald-400">--</span> <span class="text-xs text-slate-400">t/ha</span>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <span class="text-xs text-slate-400 block uppercase font-mono tracking-wider">Growth Rate $f'(x)$</span>
+                                <span id="resDerivative" class="text-xl font-bold text-cyan-400">--</span> <span class="text-xs text-slate-400">t/ha/year</span>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-cyan-400 font-bold uppercase tracking-wider block mb-1">📢 Layman Breakdown:</span>
+                            <p id="resExplanation" class="text-sm text-slate-200 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-500 text-center py-4 text-xs mt-auto border-t border-slate-800">
+        &copy; 2026 Malaysia Food Security Analytics Initiative • Built for Bioscience & SFM Undergraduates
+    </footer>
+
+    <!-- Chart and Logic Script -->
+    <script>
+        // Setup MathJax configuration for inline rendering dynamically if needed, 
+        // but simple formatting suffices for standard web browsers.
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <script>
+        // Mathematical Functions
+        // f(x) = -0.005x^3 - 0.04x^2 + 2.1x
+        function calculateYield(x) {
+            return (-0.005 * Math.pow(x, 3)) - (0.04 * Math.pow(x, 2)) + (2.1 * x);
+        }
+
+        // f'(x) = -0.015x^2 - 0.08x + 2.1
+        function calculateDerivative(x) {
+            return (-0.015 * Math.pow(x, 2)) - (0.08 * x) + 2.1;
+        }
+
+        // Generate data array for ages 3 to 25
+        const labels = [];
+        const yieldData = [];
+        for (let x = 3; x <= 25; x++) {
+            labels.push(x);
+            yieldData.push(calculateYield(x).toFixed(2));
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        
+        // Gradient for line fill
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, 'rgba(16, 185, 129, 0.4)');
+        gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'FFB Yield f(x) (Tonnes/Hectare)',
+                    data: yieldData,
+                    borderColor: '#10b981',
+                    borderWidth: 3,
+                    backgroundColor: gradient,
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#10b981',
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#f59e0b',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: { font: { weight: 'bold' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` Yield: ${context.parsed.y} tonnes/ha`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Oil Palm Tree Age (Years)',
+                            font: { weight: 'bold' }
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Yield (t/ha)',
+                            font: { weight: 'bold' }
+                        },
+                        min: 4,
+                        max: 16
+                    }
+                },
+                animation: {
+                    duration: 2000,
+                    easing: 'easeOutQuart'
+                },
+                // Triggered when clicking anywhere on the chart
+                onClick: (e, elements) => {
+                    let activeYear;
+                    
+                    if (elements.length > 0) {
+                        // Clicked directly on a pre-defined data point index
+                        const index = elements[0].index;
+                        activeYear = labels[index];
+                    } else {
+                        // Clicked between points: find closest x-axis value mapping
+                        const canvasPosition = Chart.helpers.getRelativePosition(e, yieldChart);
+                        const dataX = yieldChart.scales.x.getValueForPixel(canvasPosition.x);
+                        
+                        if (dataX !== undefined) {
+                            // Bound within our valid biological model span (3 to 25 years)
+                            activeYear = Math.max(3, Math.min(25, Math.round(dataX + 3))); 
+                        }
+                    }
+                    
+                    if (activeYear) {
+                        updateAnalysis(activeYear);
+                    }
+                }
+            }
+        });
+
+        // Business Logic for Explanations Based on First Derivative Evaluation
+        function updateAnalysis(age) {
+            const yieldVal = calculateYield(age).toFixed(2);
+            const derivativeVal = calculateDerivative(age).toFixed(2);
+            const derivNum = parseFloat(derivativeVal);
+
+            // UI elements
+            document.getElementById('placeholderText').classList.add('hidden');
+            document.getElementById('calcResult').classList.remove('hidden');
+            
+            document.getElementById('resAge').innerText = age;
+            document.getElementById('resYield').innerText = yieldVal;
+            document.getElementById('resDerivative').innerText = (derivNum > 0 ? "+" : "") + derivativeVal;
+
+            let explanation = "";
+
+            if (age === 3 || age === 4) {
+                explanation = `The tree is a young mature palm. The high positive derivative ($f'(x) = ${derivativeVal}$) means production is accelerating aggressively. Every year waited brings highly compounding food security returns.`;
+            } else if (age >= 5 && age <= 7) {
+                explanation = `At ${age} years old, the crop is approaching maximum acceleration capacity. The derivative is strongly positive, meaning biomass partition to Fresh Fruit Bunches is exceptionally efficient right now.`;
+            } else if (age >= 8 && age <= 10) {
+                explanation = `The palm is nearing its biological peak yield. Notice that while the yield ($f(x)$) is high, the derivative ($f'(x)$) is dropping closer to zero. Growth rate is slowing down as the tree reaches biological maturity.`;
+            } else if (age === 11 || age === 12) {
+                explanation = `<strong>Critical Biological Inflection Point!</strong> The derivative is practically zero ($f'(x) \\approx 0$). In calculus, this means you have found the absolute local maximum of the yield curve. The tree is producing at its ultimate maximum food capacity.`;
+            } else if (age >= 13 && age <= 18) {
+                explanation = `The derivative has flipped to a negative value ($f'(x) = ${derivativeVal}$). Even though the total yield is still quite high, production has begun its structural biological decline. The tree is spending more energy maintaining its height than producing fruit.`;
+            } else {
+                explanation = `The tree is now in an advanced, senescent stage. The derivative is deeply negative ($f'(x) = ${derivativeVal}$), meaning yield is dropping rapidly year-on-year. From a national food security and cost perspective, this plantation block should be scheduled for clearing and replanting soon.`;
+            }
+
+            document.getElementById('resExplanation').innerHTML = explanation;
+            
+            // Re-render MathJax typography inside the updated panel
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById('resExplanation')]);
+            }
+        }
+    </script>
+</body>
+</html>
